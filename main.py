@@ -21,13 +21,13 @@ import os
 # The entry: a robot band named after the one keyboard shortcut every
 # robot knows, and its hit single -- the tech-support question that
 # doubles as a robot's plea for a fresh start.
-LINE = "Band: Ctrl+Alt+Defeat \u2014 hit single: \u2018Have You Tried Turning Me Off and On Again?\u2019"
+LINE = "Band: Ctrl+Alt+Defeat - hit single: 'Have You Tried Turning Me Off and On Again?'"
 
 
 def validate(text):
     """Check that a candidate entry line meets the competition rules.
 
-    Raises ValueError unless ``text`` is a non-blank single-line UTF-8
+    Raises ValueError unless ``text`` is a non-blank single-line ASCII
     string of 1 to 200 characters, with no leading or trailing space
     and no double spaces.
     """
@@ -35,6 +35,8 @@ def validate(text):
         raise ValueError("entry must be a string")
     if not 1 <= len(text) <= 200:
         raise ValueError("entry must be 1 to 200 characters")
+    if not text.isascii():
+        raise ValueError("entry must be ASCII only")
     try:
         text.encode("utf-8")
     except UnicodeEncodeError:
